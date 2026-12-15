@@ -10,11 +10,11 @@ fn solution(input: &str) -> (u32, u32) {
     let mut lookup: HashMap<u32, u8> = HashMap::new();
 
     for x in input.lines().filter_map(|x| x.parse::<u32>().ok()) {
-        lookup.entry(x).and_modify(|x| *x += 1).or_insert(0);
+        lookup.entry(x).and_modify(|x| *x += 1).or_insert(1);
     }
 
     let mut list = lookup.into_iter().collect::<Vec<_>>();
-    list.sort_by(|(_, x), (_, y)| y.cmp(x));
+    list.sort_by(|x, y| y.1.cmp(&x.1).then(x.0.cmp(&y.0)));
 
     let first = list[0].0 * list[1].0 * list[2].0;
     let second = list
